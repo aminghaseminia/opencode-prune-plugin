@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "opencode-prune-plugin",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "OpenCode plugin to review and delete old sessions from the terminal UI and Desktop app.",
+  "license": "MIT",
+  "author": "aminghaseminia",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aminghaseminia/opencode-prune-plugin.git"
+  },
+  "homepage": "https://github.com/aminghaseminia/opencode-prune-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/aminghaseminia/opencode-prune-plugin/issues"
+  },
+  "keywords": [
+    "opencode",
+    "opencode-plugin",
+    "sessions",
+    "prune",
+    "cleanup"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./tui": "./src/tui.tsx",
+    "./gui-experimental": "./plugin.toml",
+    "./rpc": "./src/rpc.ts"
+  },
+  "files": [
+    "src",
+    "gui",
+    "plugin.toml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "npx -y bun@1.4.4 test test/unit",
+    "test:e2e": "node test/e2e/run.mjs",
+    "test:e2e:tui": "python3 test/e2e/tui.py",
+    "test:e2e:desktop": "node test/e2e/desktop.mjs",
+    "check": "npm run typecheck && npm test && npm run test:e2e",
+    "check:all": "npm run check && npm run test:e2e:tui && npm run test:e2e:desktop"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@opencode/plugin": "2.6.4",
+    "@opentui/core": "0.9.18",
+    "@opentui/solid": "0.9.18",
+    "@types/node": "^24.0.0",
+    "solid-js": "1.9.17",
+    "typescript": "^5.9.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

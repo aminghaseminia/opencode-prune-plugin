@@ -1,0 +1,16 @@
+#:schema ./node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "prune"
+name = "Session Pruner"
+version = "0.1.0"
+contract = "1.15"
+description = "Review and delete old chats whose latest update is before a cutoff you choose."
+entry = "gui/init.js"
+license = "MIT"
+capabilities = ["server-rpc"]
+
+[[settings_search]]
+id = "prune-run"
+page = "pruner"
+title = "Prune old sessions"
+description = "Pick a cutoff, review the matching chats, then confirm before anything is deleted."
+keywords = "prune delete remove old sessions chats cleanup"
